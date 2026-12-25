@@ -118,7 +118,7 @@ def day7(im,g,n,t,u):
     elif n==2:
         box(g,270,900,120,gray); box(g,780,900,120)
         label(g,290,1090,'Kotak jadi',48); label(g,800,1090,'Rakit sendiri',48)
-        for x,h,c,st in [(290,130,gray,1),(800,320,green,2)]:
+        for x,h,c,st in [(290,130,gray,1),(800,220,green,2)]:
             v=h*ease((u-st)/1)
             g.rounded_rectangle((x-70,680-v,x+70,700),24,fill=c)
             label(g,x,640-v,'Rp',70,Y)
@@ -144,9 +144,9 @@ DAYS=[
 2.64 Dalam|2.96 eksperimen,|3.92 peserta|4.28 mendengar
 4.72 seseorang|5.2 kejang|5.68 lewat|5.92 interkom.
 7.04 Saat|7.36 merasa|7.68 hanya|8 dia|8.28 yang|8.4 mendengar,
-9.28 85%|10 persen|10.4 segera|10.84 mencari|11.2 bantuan.
+9.28 85|10 persen|10.4 segera|10.84 mencari|11.2 bantuan.
 12.16 Saat|12.44 mengira|12.92 ada|13.12 empat|13.36 orang|13.6 lain,
-14.32 hanya|14.56 31%|15.12 persen.
+14.32 hanya|14.56 31|15.12 persen.
 16.08 Ini|16.56 bystander|17.36 effect.
 18.08 Kalau|18.32 melihat|18.76 orang|18.96 butuh|19.16 bantuan,
 20.08 anggap|20.4 giliranmu."""),
@@ -172,6 +172,7 @@ DAYS=[
 os.makedirs('out',exist_ok=True)
 for num,T,cuts,titles,draw,words in DAYS:
     lines=[[(float(w.split()[0]),w.split()[1]) for w in l.split('|')] for l in words.split('\n')]
+    lines=[l[i:i+4] for l in lines for i in range(0,len(l),4)]
     def scene(n,t,u):
         im=BG[(n+num)%6].copy(); g=ImageDraw.Draw(im,'RGBA'); floor(g,t)
         draw(im,g,n,t,u); return im
