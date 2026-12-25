@@ -1,3 +1,4 @@
+# render ulang
 import urllib.request,shutil
 base='https://raw.githubusercontent.com/projekideme-alt/audio-video-psikologi/550227b7384c1d3facc9d7646d903b4ef05d8fca/render.py'
 exec(urllib.request.urlopen(base).read().decode().split('\nT=19.2')[0])
