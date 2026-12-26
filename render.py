@@ -55,7 +55,7 @@ def v_bridge(im,g,t,u,d,a):
 def v_meet(im,g,t,u,d,a):
     person(im,g,300,960,1.15,red,0,1); person(im,g,780,960+8*math.sin(t*6),1.15,(150,90,210),0,-1)
     p=ease((u-d*.55)/.6)
-    x=720-300*p; g.rounded_rectangle((x-150,650,x+150,780),24,fill=white); label(g,x,690,a,42,ink); label(g,x,745,'08xx-xxxx',44,ink)
+    x=720-300*p; g.rounded_rectangle((x-150,650,x+150,780),24,fill=white); label(g,x,690,a,42,ink); label(g,x,745,'08xx-xxxx' if a=='Peneliti' else '...',44,ink)
 def v_bars(im,g,t,u,d,a):
     for i,(v,txt,lab) in enumerate(a):
         x=330+i*420; c=(green,blue)[i]; h=max(8,v*11*ease((u-.5-i*d*.35)/1.2)); top=1200-h
@@ -111,7 +111,7 @@ def v_cards(im,g,t,u,d,a):
     person(im,g,540,1150,.6,red,0,math.sin(t*3))
 def v_end(im,g,t,u,d,a):
     person(im,g,540,1040-25*abs(math.sin(t*5)),1.2,red,0,math.sin(t*2))
-    for i,(x,y,m) in enumerate([(300,560,a[0]),(780,690,a[1]),(500,820,a[2])]):
+    for i,(x,y,m) in enumerate([(300,560,a[0]),(725,690,a[1]),(500,820,a[2])]):
         p=ease((u-.3-i*.6)/.4)
         if p>0:
             w=240*p; g.rounded_rectangle((x-w,y-60*p,x+w,y+60*p),int(48*p),fill=white)
