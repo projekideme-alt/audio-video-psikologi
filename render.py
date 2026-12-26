@@ -180,7 +180,7 @@ BG=[Image.fromarray(np.clip(np.repeat(np.array(c)*np.linspace(1.35,.55,H)[:,None
 norm=lambda w:re.sub(r'[^a-z0-9]','',w.lower())
 def align(audio,segs,dur,model):
     rec=[]
-    for s in model.transcribe(audio,language='id',word_timestamps=True)[0]:
+    for s in model.transcribe(np.frombuffer(subprocess.check_output(['ffmpeg','-v','error','-i',audio,'-f','f32le','-ac','1','-ar','16000','-']),np.float32).copy(),language='id',word_timestamps=True)[0]:
         rec+=[(norm(w.word),w.start) for w in s.words]
     words=[(i,w) for i,s in enumerate(segs) for w in s[3].split()]
     sm=difflib.SequenceMatcher(None,[norm(w) for i,w in words],[r[0] for r in rec],autojunk=False)
