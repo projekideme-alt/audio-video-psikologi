@@ -1,4 +1,9 @@
-import urllib.request,sys,os,re,shutil,subprocess,difflib,multiprocessing,time
+import urllib.request,sys,os,re,shutil,subprocess,difflib,multiprocessing,time,traceback
+def hook(t,v,tb):
+    os.makedirs('out',exist_ok=True)
+    open('out/error.txt','w').write(''.join(traceback.format_exception(t,v,tb))[-3000:])
+    for c in (['config','user.name','github-actions'],['config','user.email','github-actions@users.noreply.github.com'],['add','out/error.txt'],['commit','-m','error'],['push']): subprocess.run(['git']+c)
+sys.excepthook=hook
 subprocess.run([sys.executable,'-m','pip','install','--break-system-packages','faster-whisper'],check=True)
 def get(u):
     for i in range(4):
