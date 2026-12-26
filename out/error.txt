@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/home/runner/work/audio-video-psikologi/audio-video-psikologi/render.py", line 247, in <module>
+    jobs.append((num,segs,align(a,segs,dur,model),dur))
+                          ~~~~~^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/audio-video-psikologi/audio-video-psikologi/render.py", line 183, in align
+    for s in model.transcribe(audio,language='id',word_timestamps=True)[0]:
+             ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/.local/lib/python3.14/site-packages/faster_whisper/transcribe.py", line 876, in transcribe
+    audio = decode_audio(audio, sampling_rate=sampling_rate)
+  File "/home/runner/.local/lib/python3.14/site-packages/faster_whisper/audio.py", line 46, in decode_audio
+    with av.open(input_file, mode="r", metadata_errors="ignore") as container:
+         ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "generated/av/container/core.py", line 482, in av.container.core.open
+TypeError: open() got an unexpected keyword argument 'metadata_errors'
