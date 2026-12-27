@@ -31,7 +31,7 @@ S('Takut rugi',v_cards,['Menghindari rugi','Mau melepas?','Apa akan beli lagi?']
 S('Ikut orang banyak?',v_pair,(['Jawabnya B','B!','Hmm... B?'],False),"Pernah ikut jawaban orang banyak, padahal ragu?"),
 S('Eksperimen Asch',v_big,('A B C','Garis mana yang sama?',0),"Dalam eksperimen Solomon Asch, peserta diminta mencocokkan panjang garis. Jawabannya sangat jelas."),
 S('Sengaja salah',v_seats,'Semua jawab salah',"Tapi orang lain di ruangan sengaja menjawab salah."),
-S('3 dari 4',v_bars,[(75,'±75%','Pernah ikut'),(25,'±25%','Tidak pernah')],"Sekitar 3 dari 4 peserta pernah ikut salah, setidaknya sekali."),
+S('3 dari 4',v_bars,[(54,'±75%','Pernah ikut'),(18,'±25%','Tidak pernah')],"Sekitar 3 dari 4 peserta pernah ikut salah, setidaknya sekali."),
 S('Konformitas',v_end,('Aku pernah!','Takut beda','Berani jujur'),"Ini disebut konformitas. Kalau kamu yakin, satu suara jujur tetap berharga.")]]
 tail='BGC='+src.split('\nBGC=')[1]
 tail=tail.replace('jan-','des-').replace('max(dur+.8,61.0)','dur+1.2').replace('range(1,6)','range(1,5)')
