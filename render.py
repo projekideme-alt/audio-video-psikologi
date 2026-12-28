@@ -178,7 +178,14 @@ def make(job):
 jobs=[]; credit=[]
 for num,segs in V.items():
     a='j-%d.mp3'%num
-    marks=asyncio.run(speak(' '.join(s[2] for s in segs),a))
+    for attempt in range(8):
+        try:
+            marks=asyncio.run(speak(' '.join(s[2] for s in segs),a)); break
+        except Exception as e:
+            print('suara gagal',num,attempt,e)
+            if attempt==7: raise
+            time.sleep(15*(attempt+1))
+    time.sleep(5)
     dur=float(subprocess.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',a]))
     for k,s in enumerate(segs):
         if not photo(s[1],'foto/%d-%d.jpg'%(num,k),credit): print('tanpa foto',num,k,s[1])
