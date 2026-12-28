@@ -1,14 +1,35 @@
 Traceback (most recent call last):
-  File "/home/runner/work/audio-video-psikologi/audio-video-psikologi/render.py", line 247, in <module>
-    jobs.append((num,segs,align(a,segs,dur,model),dur))
-                          ~~~~~^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/audio-video-psikologi/audio-video-psikologi/render.py", line 183, in align
-    for s in model.transcribe(audio,language='id',word_timestamps=True)[0]:
-             ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/.local/lib/python3.14/site-packages/faster_whisper/transcribe.py", line 876, in transcribe
-    audio = decode_audio(audio, sampling_rate=sampling_rate)
-  File "/home/runner/.local/lib/python3.14/site-packages/faster_whisper/audio.py", line 46, in decode_audio
-    with av.open(input_file, mode="r", metadata_errors="ignore") as container:
-         ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "generated/av/container/core.py", line 482, in av.container.core.open
-TypeError: open() got an unexpected keyword argument 'metadata_errors'
+  File "/home/runner/work/audio-video-psikologi/audio-video-psikologi/render.py", line 181, in <module>
+    marks=asyncio.run(speak(' '.join(s[2] for s in segs),a))
+  File "/usr/lib/python3.14/asyncio/runners.py", line 204, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "/usr/lib/python3.14/asyncio/runners.py", line 127, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/usr/lib/python3.14/asyncio/base_events.py", line 719, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "/home/runner/work/audio-video-psikologi/audio-video-psikologi/render.py", line 106, in speak
+    async for x in c.stream():
+        if x['type']=='audio': f.write(x['data'])
+        elif x['type']=='WordBoundary': marks.append((x['offset']/1e7,x['text']))
+  File "/home/runner/.local/lib/python3.14/site-packages/edge_tts/communicate.py", line 402, in stream
+    async for message in responses:
+        yielded = True
+        yield message
+  File "/home/runner/.local/lib/python3.14/site-packages/edge_tts/communicate.py", line 362, in __stream
+    check_response(
+    ~~~~~~~~~~~~~~^
+        tuple(received_paths),
+        ^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        close_code=websocket.close_code,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/runner/.local/lib/python3.14/site-packages/edge_tts/communicate.py", line 72, in check_response
+    raise ConnectionClosedBeforeAudio(
+    ...<7 lines>...
+    )
+edge_tts.exceptions.ConnectionClosedBeforeAudio: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is usually a temporary problem with the voice on the service side, or rate limiting or blocking of your IP address; try again later, or use a different voice or network. See https://github.com/rany2/edge-tts/blob/master/TROUBLESHOOTING.md
