@@ -24,3 +24,7 @@ jobs:
           git add out/video-terbaru.mp4
           git commit -m render || exit 0
           git push
+      - name: Render
+        run: python3 render.py
+        env:
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
