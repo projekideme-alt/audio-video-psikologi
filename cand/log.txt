@@ -1,0 +1,38 @@
+openverse couple looking eyes 12
+openverse couple talking 12
+openverse couple holding hands 12
+openverse couple laughing 12
+openverse couple arguing 12
+openverse couple hugging 12
+openverse elderly couple 12
+openverse wedding rings 12
+openverse couple cooking 12
+openverse couple hiking 12
+openverse woman phone GAGAL HTTP Error 429: Too Many Requests
+commons woman phone 0
+openverse man alone GAGAL HTTP Error 429: Too Many Requests
+commons man alone 10
+openverse woman sad window GAGAL HTTP Error 429: Too Many Requests
+commons woman sad window 8
+openverse woman portrait smiling GAGAL HTTP Error 429: Too Many Requests
+commons woman portrait smiling 8
+openverse man portrait GAGAL HTTP Error 429: Too Many Requests
+commons man portrait 23
+openverse friends cafe GAGAL HTTP Error 429: Too Many Requests
+commons friends cafe 0
+openverse couple cycling GAGAL HTTP Error 429: Too Many Requests
+commons couple cycling 0
+openverse happy celebration GAGAL HTTP Error 429: Too Many Requests
+commons happy celebration 0
+openverse couple bench apart GAGAL HTTP Error 429: Too Many Requests
+commons couple bench apart 0
+openverse old photographs GAGAL HTTP Error 429: Too Many Requests
+commons old photographs 9
+openverse human eye GAGAL HTTP Error 429: Too Many Requests
+commons human eye 4
+openverse family holding hands child GAGAL HTTP Error 429: Too Many Requests
+commons family holding hands child 0
+openverse couple sunset GAGAL HTTP Error 429: Too Many Requests
+commons couple sunset 0
+openverse thinking person GAGAL HTTP Error 429: Too Many Requests
+commons thinking person 25
