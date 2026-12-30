@@ -13,6 +13,46 @@ lib=fetch('446a4afcd18956020f05ec3ebd82b36fd7b36eb7')
 old="floor(g,t)\n        y=int(450+90"
 assert old in eng
 eng=eng.replace(old,"floor(g,t)\n        if n%2==0:\n            vis,arg=D3[num][n//2]; L[vis](im,g,t,u,d,arg); return im\n        y=int(450+90")
+# latar berbeda untuk tiap video: (warna atas, warna bawah, motif)
+TEMA=[((28,22,74),(8,8,30),'bintang'),((0,110,130),(4,38,66),'gelembung'),((150,50,70),(50,14,44),'hati'),((225,110,60),(80,30,70),'sinar'),((30,120,80),(8,44,40),'bukit'),((60,60,140),(16,16,48),'kota'),((20,90,170),(10,30,80),'ombak'),((120,70,30),(44,22,14),'garis'),((110,40,130),(30,10,54),'lantai')]
+def latar(num,W,H):
+    a,b,m=TEMA[(num-6)%len(TEMA)]
+    k=np.linspace(0,1,H)[:,None,None]
+    return Image.fromarray(np.repeat(np.array(a)*(1-k)+np.array(b)*k,W,1).astype(np.uint8))
+def motif(g,t,num):
+    m=TEMA[(num-6)%len(TEMA)][2]; w=(255,255,255)
+    if m=='lantai': floor(g,t); return
+    if m=='bintang':
+        for i in range(90):
+            x=(i*397)%1080; y=(i*733)%1900; r=2+i%4; s=int(90+80*math.sin(t*2+i)); g.ellipse((x-r,y-r,x+r,y+r),fill=w+(s,))
+    elif m=='gelembung':
+        for i in range(22):
+            x=(i*271)%1080+20*math.sin(t+i); y=1980-((t*(40+i%5*18)+i*191)%2060); r=18+(i*13)%60; g.ellipse((x-r,y-r,x+r,y+r),outline=w+(70,),width=4)
+    elif m=='hati':
+        for i in range(20):
+            x=(i*307)%1080; y=1980-((t*55+i*223)%2060); r=14+(i*11)%34
+            g.ellipse((x-r,y-r,x,y),fill=(255,150,170,60)); g.ellipse((x,y-r,x+r,y),fill=(255,150,170,60)); g.polygon([(x-r,y-r*.45),(x+r,y-r*.45),(x,y+r)],fill=(255,150,170,60))
+    elif m=='sinar':
+        for i in range(14):
+            a=t*.12+i*math.tau/14; g.polygon([(540,860),(540+1900*math.cos(a),860+1900*math.sin(a)),(540+1900*math.cos(a+.2),860+1900*math.sin(a+.2))],fill=(255,220,150,34))
+    elif m=='bukit':
+        for j,(base,col) in enumerate([(1330,(60,160,100,150)),(1480,(30,110,70,190)),(1650,(14,70,46,230))]):
+            g.polygon([(x,base+70*math.sin(x/(190-30*j)+j*2+t*.15)) for x in range(0,1101,40)]+[(1100,1920),(0,1920)],fill=col)
+    elif m=='kota':
+        for i in range(12):
+            x=i*94; top=1260+(i*149)%330; g.rectangle((x,top,x+80,1920),fill=(12,12,34,220))
+            for q in range(int((1900-top)/70)):
+                if (i+q)%3: g.rectangle((x+18,top+20+q*70,x+34,top+44+q*70),fill=(255,220,120,int(90+60*math.sin(t+i+q))))
+    elif m=='ombak':
+        for j in range(7):
+            y=1150+j*110; g.line([(x,y+32*math.sin(x/90+t*2+j)) for x in range(0,1101,30)],fill=w+(55,),width=8)
+    else:
+        for i in range(-20,22):
+            x=i*140+(t*40)%140; g.line((x,0,x+1100,1920),fill=(255,210,150,34),width=38)
+old_bg="BG=[Image.fromarray(np.clip(np.repeat(np.array(c)*np.linspace(1.35,.55,H)[:,None,None],W,1),0,255).astype(np.uint8)) for c in COLS]"
+old_im="im=BG[(n+num)%6].copy(); g=ImageDraw.Draw(im,'RGBA'); floor(g,t)"
+assert old_bg in eng and old_im in eng
+eng=eng.replace(old_bg,'BG=latar(num,W,H)').replace(old_im,"im=BG.copy(); g=ImageDraw.Draw(im,'RGBA'); motif(g,t,num)")
 head,tail=eng.split('\njobs=[]; credit=[]')
 exec(head)
 L=dict(globals())
