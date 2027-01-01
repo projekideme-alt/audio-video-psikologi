@@ -27,7 +27,7 @@ def motif(g,t,num):
             x=(i*330+t*(18+i%3*9))%1500-200; y=140+(i*227)%1650
             for dx,dy,r in [(0,0,60),(60,-28,75),(130,0,55),(65,12,70)]: g.ellipse((x+dx-r,y+dy-r,x+dx+r,y+dy+r),fill=(255,255,255,22))
 # foto untuk adegan ganjil: baris.kolom kandidat
-P={2:'15.1 15.7 19.4 23.0 15.4',3:'1.3 16.2 3.3 21.1 18.7',5:'23.2 19.6 1.5 18.2 6.7'}
+P={2:'15.1 15.7 19.4 23.0 15.4',3:'1.3 16.2 3.3 21.1 18.7',5:'19.0 19.6 1.5 18.2 6.7'}
 cand=json.load(open('cand/list.json'))
 def foto(im,g,t,u,d,num,n):
     r,c=map(int,P[num].split()[n//2].split('.'))
